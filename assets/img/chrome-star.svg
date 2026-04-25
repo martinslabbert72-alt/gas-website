@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GAS chrome/silver star — CSS-animated fallback mark for hero.
+     Intended to be replaced by a .glb rendered via Three.js once
+     commissioned (see COMMISSION_BRIEF_CHROME_STAR.md). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Graphics & Sign Worx chrome star emblem">
+  <defs>
+    <linearGradient id="chrome-hi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F6F8"/>
+      <stop offset="40%" stop-color="#C9CBCE"/>
+      <stop offset="70%" stop-color="#8B8E92"/>
+      <stop offset="100%" stop-color="#4A4A50"/>
+    </linearGradient>
+    <linearGradient id="chrome-lo" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2E3236"/>
+      <stop offset="50%" stop-color="#6E7278"/>
+      <stop offset="100%" stop-color="#C9CBCE"/>
+    </linearGradient>
+    <linearGradient id="chrome-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0F0F2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#393E42" stop-opacity="0.3"/>
+    </linearGradient>
+    <radialGradient id="chrome-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+      <feOffset dx="0" dy="10" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#drop)" transform="translate(200 200)">
+    <!-- Outer 5-point star — upper half shows brighter chrome, lower half darker. -->
+    <!-- Path computed from regular 5-pointed star, outer R=180, inner r=75 -->
+    <g>
+      <!-- Dark shadow side (drawn first, underneath) -->
+      <polygon points="
+        0,-180
+        44.1,-60.7
+        171.2,-55.6
+        71.3,23.2
+        105.8,146.2
+        0,75
+        -105.8,146.2
+        -71.3,23.2
+        -171.2,-55.6
+        -44.1,-60.7"
+        fill="url(#chrome-lo)" opacity="0.95"/>
+      <!-- Bright highlight side, clipped to upper half with a half-disc mask -->
+      <polygon points="
+        0,-180
+        44.1,-60.7
+        171.2,-55.6
+        71.3,23.2
+        105.8,146.2
+        0,75
+        -105.8,146.2
+        -71.3,23.2
+        -171.2,-55.6
+        -44.1,-60.7"
+        fill="url(#chrome-hi)"/>
+      <!-- Glossy highlight lens -->
+      <ellipse cx="0" cy="-40" rx="140" ry="80" fill="url(#chrome-glow)"/>
+      <!-- Edge bevel strokes for that dimensional pop -->
+      <polygon points="
+        0,-180
+        44.1,-60.7
+        171.2,-55.6
+        71.3,23.2
+        105.8,146.2
+        0,75
+        -105.8,146.2
+        -71.3,23.2
+        -171.2,-55.6
+        -44.1,-60.7"
+        fill="none" stroke="url(#chrome-edge)" stroke-width="3"/>
+      <!-- Subtle centre facet -->
+      <polygon points="
+        0,-30 12,-9 34,-7 16,6 22,28 0,15 -22,28 -16,6 -34,-7 -12,-9"
+        fill="#F5F6F8" opacity="0.5"/>
+    </g>
+  </g>
+</svg>

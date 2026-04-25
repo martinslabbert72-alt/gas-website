@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /qa/
+
+Sitemap: https://graphicsandsignworx.co.za/sitemap.xml
